@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Juego de Cartas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="row">
+      <img src="img/logo.png" alt="Logo" class="logo" style="width:60px;height:auto;margin-right:10px;">
+      <h2>Juego de Cartas</h2>
+    </div>
+    <div>
+      <span id="usernameDisplay"></span>
+      <button id="logout" class="btn small ghost">Salir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="cards-area" aria-label="Área de cartas">
+      <h3>Cartas</h3>
+      <div id="cardsContainer" class="cards-grid"></div>
+    </section>
+
+    <aside class="sidepanel" aria-label="Panel lateral">
+      <h3>Inventario</h3>
+      <table id="inventoryTable">
+        <thead>
+          <tr><th>#</th><th>Carta</th><th>Cantidad</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h4>Añadir carta</h4>
+      <form id="addForm" class="small-form">
+        <label>Numero <input name="numero" type="number" min="1" required></label>
+        <label>Nombre <input name="carta" type="text" required></label>
+        <label>Cantidad <input name="cantidad" type="number" min="0" value="0" required></label>
+        <div class="row">
+          <button class="btn" type="submit">Agregar</button>
+          <button id="resetBtn" type="button" class="btn ghost">Reset datos</button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <script type="module" src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Juego de Cartas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="centered">
+  <main class="login-card">
+    <img src="img/logo.png" alt="Logo del juego" class="logo">
+    <h1>Iniciar sesión</h1>
+    <form id="loginForm" autocomplete="off">
+      <label>
+        Usuario
+        <input type="text" id="user" required />
+      </label>
+      <label>
+        Clave
+        <input type="password" id="pass" required />
+      </label>
+      <div class="row">
+        <button type="submit" class="btn">Entrar</button>
+        <button type="button" id="demoBtn" class="btn ghost">Demo</button>
+      </div>
+    </form>
+    <p class="note">Usuario válido: <code>admin</code> / Clave: <code>1234</code></p>
+    <p id="error" class="error"></p>
+  </main>
+
+  <script type="module">
+    const loginForm = document.getElementById('loginForm');
+    const err = document.getElementById('error');
+    document.getElementById('demoBtn').addEventListener('click', () => {
+      localStorage.removeItem('jugador');
+      window.location.href = 'game.html';
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('user').value.trim();
+      const pass = document.getElementById('pass').value;
+      if (user === 'admin' && pass === '1234') {
+        localStorage.setItem('jugador', JSON.stringify({ nombre: user }));
+        window.location.href = 'game.html';
+      } else {
+        err.textContent = 'Credenciales incorrectas. No se permite el acceso.';
+      }
+    });
+  </script>
+</body>
+</html>
